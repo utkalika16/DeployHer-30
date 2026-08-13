@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Utkalika | AI & Data Science Developer</title>
+
+    <meta name="description"
+          content="Developer portfolio showcasing projects, skills, education, certifications and achievements.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --border: #e2e8f0;
+            --nav: rgba(255,255,255,0.85);
+            --shadow: 0 10px 30px rgba(15,23,42,0.08);
+        }
+
+        body.dark {
+            --bg: #020617;
+            --card: #0f172a;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #1e293b;
+            --nav: rgba(2,6,23,0.85);
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: var(--nav);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .theme-btn,
+        .menu-btn {
+            border: none;
+            background: var(--card);
+            color: var(--text);
+            cursor: pointer;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 30px;
+            background: rgba(99,102,241,0.1);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .gradient {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .profile-card {
+            background: var(--card);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .profile-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: auto auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            font-size: 4rem;
+            font-weight: 800;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .skill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+        }
+
+        .skill span {
+            display: block;
+            color: var(--muted);
+            margin-top: 5px;
+            font-size: 0.85rem;
+        }
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            padding: 9px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: rgba(99,102,241,0.1);
+            color: var(--primary);
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-links a {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* =========================
+           EDUCATION + CERTIFICATIONS
+        ========================= */
+
+        .timeline {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .date {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* =========================
+           GITHUB
+        ========================= */
+
+        .github-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .github-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .github-stat {
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--bg);
+        }
+
+        .github-stat h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .github-stat p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .contact-item span {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        form {
+            background: var(--card);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+        }
+
+        /* =========================
+           ANIMATIONS
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            .hero,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                background: var(--card);
+                padding: 25px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-actions {
+                display: flex;
+                gap: 8px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .github-stats {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header>
+    <div class="container">
+
+        <nav>
+
+            <a href="#home" class="logo">UTKALIKA.DEV</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-btn" id="themeBtn">🌙</button>
+                <button class="menu-btn" id="menuBtn">☰</button>
+            </div>
+
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section id="home">
+
+    <div class="container hero">
+
+        <div class="reveal">
+
+            <span class="hero-badge">
+                👋 Welcome to my portfolio
+            </span>
+
+            <h1>
+                Hi, I'm <span class="gradient">Utkalika</span>
+            </h1>
+
+            <h2>
+                AI & Data Science Student | Developer
+            </h2>
+
+            <p>
+                I am a B.Tech student passionate about Artificial Intelligence,
+                Data Science, Web Development and building practical technology
+                solutions.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    View Projects
+                </a>
+
+                <a href="resume.pdf"
+                   download
+                   class="btn btn-outline">
+                    Download Resume
+                </a>
+
+                <a href="#contact"
+                   class="btn btn-outline">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-card reveal">
+
+            <div class="profile-circle">
+                U
+            </div>
+
+            <h2>Utkalika</h2>
+
+            <p style="color:var(--muted)">
+                B.Tech AI & Data Science
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://github.com/YOUR_USERNAME"
+                   target="_blank">
+                    GitHub
+                </a>
+
+                <a href="https://linkedin.com/in/YOUR_USERNAME"
+                   target="_blank">
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+            <h2>About Me</h2>
+            <p>Who I am and what I do</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="info-card reveal">
+
+                <h3>👩‍💻 About Me</h3>
+
+                <p>
+                    I am an AI & Data Science student interested in creating
+                    intelligent, user-friendly and impactful applications.
+                    I enjoy learning new technologies and turning ideas into
+                    working projects.
+                </p>
+
+            </div>
+
+            <div class="info-card reveal">
+
+                <h3>🎯 Career Objective</h3>
+
+                <p>
+                    My goal is to develop strong skills in software development,
+                    artificial intelligence and data science while working on
+                    real-world problems and innovative solutions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <h2>Technical Skills</h2>
+
+            <p>Technologies and tools I work with</p>
+
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill reveal">
+                💻
+                <strong>Java</strong>
+                <span>Programming</span>
+            </div>
+
+            <div class="skill reveal">
+                🐍
+                <strong>Python</strong>
+                <span>Programming</span>
+            </div>
+
+            <div class="skill reveal">
+                🌐
+                <strong>HTML / CSS</strong>
+                <span>Frontend</span>
+            </div>
+
+            <div class="skill reveal">
+                ⚡
+                <strong>JavaScript</strong>
+                <span>Frontend</span>
+            </div>
+
+            <div class="skill reveal">
+                ⚛️
+                <strong>React</strong>
+                <span>Frontend</span>
+            </div>
+
+            <div class="skill reveal">
+                🗄️
+                <strong>SQL</strong>
+                <span>Database</span>
+            </div>
+
+            <div class="skill reveal">
+                🤖
+                <strong>Machine Learning</strong>
+                <span>AI / ML</span>
+            </div>
+
+            <div class="skill reveal">
+                🔧
+                <strong>Git & GitHub</strong>
+                <span>Development</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <h2>My Projects</h2>
+
+            <p>Some of the projects I have worked on</p>
+
+        </div>
+
+
+        <div class="filters">
+
+            <button class="filter-btn active"
+                    data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="web">
+                Web
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="ai">
+                AI / ML
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="iot">
+                IoT
+            </button>
+
+        </div>
+
+
+        <div class="projects-grid">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card reveal"
+                 data-category="ai">
+
+                <div class="project-icon">
+                    🤖
+                </div>
+
+                <h3>CareerCompass AI</h3>
+
+                <p>
+                    AI-powered student success and placement intelligence
+                    platform designed to provide career insights and
+                    recommendations.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">FastAPI</span>
+                </div>
+
+                <div class="project-links">
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank">
+                        GitHub →
+                    </a>
+
+                    <a href="#"
+                       target="_blank">
+                        Live Demo →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card reveal"
+                 data-category="iot">
+
+                <div class="project-icon">
+                    🏠
+                </div>
+
+                <h3>HomeFusion IoT</h3>
+
+                <p>
+                    IoT-based smart home monitoring and automation platform
+                    for environmental monitoring, security and appliance
+                    control.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">IoT</span>
+                    <span class="tag">ESP32</span>
+                    <span class="tag">Sensors</span>
+                </div>
+
+                <div class="project-links">
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank">
+                        GitHub →
+                    </a>
+
+                    <a href="#"
+                       target="_blank">
+                        Live Demo →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card reveal"
+                 data-category="web">
+
+                <div class="project-icon">
+                    🍱
+                </div>
+
+                <h3>FoodBridge</h3>
+
+                <p>
+                    A smart food donation and rescue platform connecting
+                    surplus food with people and organizations in need.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+
+                <div class="project-links">
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank">
+                        GitHub →
+                    </a>
+
+                    <a href="#"
+                       target="_blank">
+                        Live Demo →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 4 -->
+
+            <div class="project-card reveal"
+                 data-category="ai">
+
+                <div class="project-icon">
+                    🚚
+                </div>
+
+                <h3>Food Delivery Prediction</h3>
+
+                <p>
+                    Machine learning project that predicts food delivery
+                    time using customer, restaurant and delivery-related
+                    features.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Scikit-learn</span>
+                </div>
+
+                <div class="project-links">
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank">
+                        GitHub →
+                    </a>
+
+                    <a href="#"
+                       target="_blank">
+                        Demo →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 5 -->
+
+            <div class="project-card reveal"
+                 data-category="web">
+
+                <div class="project-icon">
+                    👩‍🦺
+                </div>
+
+                <h3>SafeHer</h3>
+
+                <p>
+                    Women safety and emergency support platform providing
+                    quick access to emergency resources and safety features.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Tailwind</span>
+                </div>
+
+                <div class="project-links">
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank">
+                        GitHub →
+                    </a>
+
+                    <a href="#"
+                       target="_blank">
+                        Live Demo →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 6 -->
+
+            <div class="project-card reveal"
+                 data-category="web">
+
+                <div class="project-icon">
+                    🎓
+                </div>
+
+                <h3>College Management System</h3>
+
+                <p>
+                    Academic management system designed to manage student
+                    records, attendance and academic information.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">DSA</span>
+                    <span class="tag">BST</span>
+                </div>
+
+                <div class="project-links">
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank">
+                        GitHub →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EDUCATION
+========================= -->
+
+<section id="education">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <h2>Education</h2>
+
+            <p>My academic journey</p>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+
+                <span class="date">
+                    2024 – Present
+                </span>
+
+                <h3>B.Tech – Artificial Intelligence & Data Science</h3>
+
+                <p>
+                    KL University, Hyderabad
+                </p>
+
+                <p>
+                    Currently pursuing undergraduate studies with focus on
+                    Artificial Intelligence, Data Science, Programming,
+                    Databases and Web Development.
+                </p>
+
+            </div>
+
+            <div class="timeline-item reveal">
+
+                <span class="date">
+                    Higher Secondary
+                </span>
+
+                <h3>Intermediate Education</h3>
+
+                <p>
+                    Add your college/school name and details here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CERTIFICATIONS
+========================= -->
+
+<section id="certifications">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <h2>Certifications</h2>
+
+            <p>Professional certifications and training</p>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+
+                <h3>GitHub Foundations</h3>
+
+                <p>
+                    GitHub
+                </p>
+
+            </div>
+
+            <div class="timeline-item reveal">
+
+                <h3>Salesforce Certified Agentforce Specialist</h3>
+
+                <p>
+                    Salesforce
+                </p>
+
+            </div>
+
+            <div class="timeline-item reveal">
+
+                <h3>Automation Anywhere Professional</h3>
+
+                <p>
+                    Automation Anywhere
+                </p>
+
+            </div>
+
+            <div class="timeline-item reveal">
+
+                <h3>AI-ML Virtual Internship</h3>
+
+                <p>
+                    AICTE / EduSkills
+                </p>
+
+            </div>
+
+            <div class="timeline-item reveal">
+
+                <h3>Google Gemini Training Workshop</h3>
+
+                <p>
+                    Gemini Academy / Google for Education
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GITHUB API
+========================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <h2>GitHub</h2>
+
+            <p>My open-source development activity</p>
+
+        </div>
+
+        <div class="github-box reveal">
+
+            <h3>
+                Check out my GitHub activity
+            </h3>
+
+            <p style="color:var(--muted); margin-top:10px;">
+                Live GitHub statistics are loaded using the GitHub API.
+            </p>
+
+            <div class="github-stats">
+
+                <div class="github-stat">
+
+                    <h3 id="repoCount">--</h3>
+
+                    <p>Public Repositories</p>
+
+                </div>
+
+                <div class="github-stat">
+
+                    <h3 id="followers">--</h3>
+
+                    <p>Followers</p>
+
+                </div>
+
+                <div class="github-stat">
+
+                    <h3 id="following">--</h3>
+
+                    <p>Following</p>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <a
+                href="https://github.com/YOUR_USERNAME"
+                target="_blank"
+                class="btn btn-primary">
+
+                Visit GitHub
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <h2>Contact Me</h2>
+
+            <p>Let's connect and build something together</p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info reveal">
+
+                <div class="contact-item">
+
+                    <strong>📧 Email</strong>
+
+                    <span>
+                        your.email@example.com
+                    </span>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <strong>💼 LinkedIn</strong>
+
+                    <span>
+                        linkedin.com/in/YOUR_USERNAME
+                    </span>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <strong>💻 GitHub</strong>
+
+                    <span>
+                        github.com/YOUR_USERNAME
+                    </span>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <strong>📍 Location</strong>
+
+                    <span>
+                        Hyderabad, India
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Working contact form using mailto -->
+
+            <form id="contactForm"
+                  class="reveal">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Your Email"
+                    required>
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Subject"
+                    required>
+
+                <textarea
+                    id="message"
+                    placeholder="Your Message"
+                    required></textarea>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    Send Message
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            © 2026 Utkalika. Built with HTML, CSS & JavaScript.
+        </p>
+
+        <p style="margin-top:5px;">
+            Developed for Deploython 2.0 🚀
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /* =========================
+       DARK / LIGHT MODE
+    ========================= */
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+            themeBtn.textContent = "☀️";
+            localStorage.setItem("theme", "dark");
+        } else {
+            themeBtn.textContent = "🌙";
+            localStorage.setItem("theme", "light");
+        }
+
+    });
+
+
+    if (localStorage.getItem("theme") === "dark") {
+
+        document.body.classList.add("dark");
+        themeBtn.textContent = "☀️";
+
+    }
+
+
+    /* =========================
+       MOBILE MENU
+    ========================= */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+
+        navLinks.classList.toggle("open");
+
+    });
+
+
+    document.querySelectorAll(".nav-links a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("open");
+
+            });
+
+        });
+
+
+    /* =========================
+       PROJECT FILTER
+    ========================= */
+
+    const filterButtons =
+        document.querySelectorAll(".filter-btn");
+
+    const projects =
+        document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            const filter = button.dataset.filter;
+
+            projects.forEach(project => {
+
+                if (
+                    filter === "all" ||
+                    project.dataset.category === filter
+                ) {
+
+                    project.style.display = "block";
+
+                } else {
+
+                    project.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+    /* =========================
+       SCROLL ANIMATION
+    ========================= */
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    document.querySelectorAll(".reveal")
+        .forEach(element => observer.observe(element));
+
+
+    /* =========================
+       CONTACT FORM
+    ========================= */
+
+    document
+        .getElementById("contactForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            const subject =
+                document.getElementById("subject").value;
+
+            const message =
+                document.getElementById("message").value;
+
+
+            const yourEmail =
+                "your.email@example.com";
+
+
+            const mailBody =
+                `Name: ${name}%0A` +
+                `Email: ${email}%0A%0A` +
+                `${message}`;
+
+
+            window.location.href =
+                `mailto:${yourEmail}` +
+                `?subject=${encodeURIComponent(subject)}` +
+                `&body=${mailBody}`;
+
+        });
+
+
+    /* =========================
+       GITHUB API
+    ========================= */
+
+    const githubUsername =
+        "YOUR_USERNAME";
+
+
+    fetch(
+        `https://api.github.com/users/${githubUsername}`
+    )
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.public_repos !== undefined) {
+
+            document.getElementById("repoCount")
+                .textContent = data.public_repos;
+
+            document.getElementById("followers")
+                .textContent = data.followers;
+
+            document.getElementById("following")
+                .textContent = data.following;
+
+        }
+
+    })
+    .catch(error => {
+
+        console.log("GitHub API error:", error);
+
+    });
+
+</script>
+
+</body>
+</html>
